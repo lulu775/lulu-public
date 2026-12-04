@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+# 自适应项目依赖清单（2026-10-14 按本机实测环境写）
+# 装法：pip install -r requirements.txt
+#
+# 说明：
+#   - 认知引擎（relay_cognition / run_v21 / maintenance）本身零依赖，只用标准库
+#   - jieba 是"眼睛"的推荐依赖：装了才能按词切分（没装会退化成单字，中文噪声变大）
+#   - flask 只在两个网页入口用：server.py（对话窗口 8765）、webui.py（话实验室 8766）
+#   - requests / beautifulsoup4 / lxml 只有搜索眼 fetch_by_search.py 用（要外网 + TAVILY_KEY）
+#   - Pillow 只有视觉系统 vision_*.py 用
+#   - numpy / torch 是 v2.0 骨架与语义眼睛 vector 模式的备选依赖，当前链路没用到
+
+jieba>=0.42.1
+flask>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+Pillow>=10.0
+numpy>=1.26
+
+# 可选：把"眼睛"升到向量模式（认得同义词）时再装，并自备中文 embedding 模型
+# sentence-transformers>=2.6
+# torch>=2.0        # 本机已装 2.13.0+cu126
